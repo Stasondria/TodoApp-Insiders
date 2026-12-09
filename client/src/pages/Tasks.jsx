@@ -2,8 +2,12 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../api';
 import { useAuth } from '../AuthContext';
+import { STATUSES } from '../statuses';
 import TaskForm from '../components/TaskForm';
 import TaskItem from '../components/TaskItem';
+
+// Кнопки фільтра: «Усі» + три статуси
+const FILTERS = [{ value: '', label: 'Усі' }, ...STATUSES];
 
 export default function Tasks() {
   const { logout } = useAuth();
@@ -48,16 +52,25 @@ export default function Tasks() {
         error={save.error?.message}
       />
 
-      <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-        <option value="">Усі статуси</option>
-        <option value="todo">todo</option>
-        <option value="in progress">in progress</option>
-        <option value="done">done</option>
-      </select>
+      <div className="chips">
+        {FILTERS.map((f) => (
+          <button
+            key={f.value}
+            className={`chip ${filter === f.value ? 'active' : ''}`}
+            onClick={() => setFilter(f.value)}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
 
-      {isLoading && <p>Завантаження...</p>}
-      {error && <p className="error">{error.message}</p>}
-      {!isLoading && tasks.length === 0 && <p className="muted">Завдань немає</p>}
+      {isLoading && <p className="muted">Завантаження...</p>}
+      {error && <div className="alert">{error.message}</div>}
+      {!isLoading && !error && tasks.length === 0 && (
+        <p className="empty">
+          {filter ? 'У цьому статусі завдань немає' : 'Поки що завдань немає. Додайте перше!'}
+        </p>
+      )}
 
       <ul>
         {tasks.map((t) => (
