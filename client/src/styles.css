@@ -1,0 +1,20 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f4f6; color: #111827; }
+.card { max-width: 640px; margin: 32px auto; padding: 24px; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+.auth { max-width: 380px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { margin: 0 0 16px; font-size: 22px; }
+form, .task-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+input, textarea, select { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; font: inherit; }
+button.secondary { background: #6b7280; }
+button.danger { background: #dc2626; }
+button.link { background: none; color: #2563eb; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+ul { list-style: none; padding: 0; }
+.task { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px; margin-top: 8px; border: 1px solid #e5e7eb; border-left: 4px solid #9ca3af; border-radius: 8px; }
+.task.in-progress { border-left-color: #f59e0b; }
+.task.done { border-left-color: #16a34a; }
+.muted { color: #6b7280; margin: 4px 0 0; }
+.error { color: #dc2626; margin: 0; }
+@media (max-width: 480px) { .card { margin: 0; border-radius: 0; min-height: 100vh; } }
